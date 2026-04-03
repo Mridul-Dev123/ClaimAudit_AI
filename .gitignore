@@ -1,0 +1,16 @@
+backend/venv
+.env
+backend/.env
+# Python
+backend/venv/
+__pycache__/
+*.pyc
+
+# Environment & Keys
+.env
+data/chroma_db/
+data/bills/
+data/policies/
+
+# OS
+.DS_Store
