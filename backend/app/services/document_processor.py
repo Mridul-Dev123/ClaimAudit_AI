@@ -1,13 +1,13 @@
-from PIL import Image
-import langdetect
+from PIL import Image, ImageOps
 
 def preprocess_image(file_path):
-    # Grayscale, Resizing, and Noise Reduction
-    img = Image.open(file_path).convert('L') 
-    # Logic to check image quality/blurriness
+    # Grayscale and contrast normalization improve OCR on scanned bills.
+    img = Image.open(file_path)
+    if img.mode != "L":
+        img = ImageOps.grayscale(img)
+    img = ImageOps.autocontrast(img)
     return img
 
 def get_ocr_confidence(response):
-    # Gemini and Azure provide 'confidence' scores for extracted fields
-    # If avg confidence < 0.8, we set manual_review = True
-    pass
+    # Placeholder until a provider-specific confidence signal is available.
+    return None

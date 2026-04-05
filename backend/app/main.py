@@ -1,22 +1,25 @@
-from fastapi import FastAPI, UploadFile, File
-from services.extractor import extract_bill_data
-from services.engine import reconcile_claim
-import os
+from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
 
-app = FastAPI()
+from backend.app.api.router import api_router
+from backend.app.core.config import settings
+from backend.app.db.state import initialize_database
 
-@app.post("/audit")
-async def audit_endpoint(file: UploadFile = File(...)):
-    # Save file
-    file_location = f"data/bills/{file.filename}"
-    os.makedirs("data/bills", exist_ok=True)
-    with open(file_location, "wb+") as file_object:
-        file_object.write(file.file.read())
-    
-    # 1. Extract JSON from Bill image
-    bill_data = extract_bill_data(file_location)
-    
-    # 2. Reconcile with Vector DB Policy
-    analysis = reconcile_claim(bill_data)
-    
-    return {"bill_summary": bill_data, "audit_results": analysis}
+
+def create_app() -> FastAPI:
+    initialize_database()
+    app = FastAPI(title=settings.app_title)
+
+    app.add_middleware(
+        CORSMiddleware,
+        allow_origins=settings.frontend_origins,
+        allow_credentials=False,
+        allow_methods=["*"],
+        allow_headers=["*"],
+    )
+
+    app.include_router(api_router)
+    return app
+
+
+app = create_app()

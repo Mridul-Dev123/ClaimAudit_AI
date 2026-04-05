@@ -5,12 +5,15 @@ backend/.env
 backend/venv/
 __pycache__/
 *.pyc
+scripts/__pycache__/
 
 # Environment & Keys
 .env
 data/chroma_db/
 data/bills/
 data/policies/
-
+frontend/node_modules
 # OS
 .DS_Store
+
+frontend/dist

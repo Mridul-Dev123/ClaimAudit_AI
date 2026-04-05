@@ -8,3 +8,6 @@ langchain-docling
 langchain-chroma
 pydantic
 pillow
+sqlalchemy
+email-validator
+sentence-transformers
