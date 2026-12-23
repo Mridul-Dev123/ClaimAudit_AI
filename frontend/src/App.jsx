@@ -7,7 +7,7 @@ import ClaimAudit from "./components/ClaimAudit";
 import { FileQuestion, ReceiptText } from "lucide-react";
 
 function DashboardLayout() {
-  const { statusMessage } = useAuth();
+  const { currentUser, statusMessage } = useAuth();
   const [activeTab, setActiveTab] = useState("qa");
 
   return (
@@ -25,39 +25,44 @@ function DashboardLayout() {
       </header>
 
       {statusMessage ? <div className="status-banner">{statusMessage}</div> : null}
+      {!currentUser ? (
+        <div className="status-banner">Sign in or create an account to access the claims audit dashboard.</div>
+      ) : null}
 
-      <main className="dashboard">
-        <PolicyIndex />
+      {currentUser ? (
+        <main className="dashboard">
+          <PolicyIndex />
 
-        <div className="panel-span">
-          <hr className="dashboard-divider" />
+          <div className="panel-span">
+            <hr className="dashboard-divider" />
 
-          <div className="dashboard-tab-switcher">
-            <button 
-              type="button"
-              className={`dashboard-tab-button ${activeTab === "qa" ? "primary-button" : "ghost-button"}`}
-              onClick={() => setActiveTab("qa")}
-            >
-              <FileQuestion size={20} className="dashboard-tab-icon" />
-              <strong>Policy Q&A Emulator</strong>
-            </button>
-            
-            <button 
-              type="button"
-              className={`dashboard-tab-button ${activeTab === "audit" ? "primary-button" : "ghost-button"}`}
-              onClick={() => setActiveTab("audit")}
-            >
-              <ReceiptText size={20} className="dashboard-tab-icon" />
-              <strong>Autonomous Claim Audit</strong>
-            </button>
+            <div className="dashboard-tab-switcher">
+              <button
+                type="button"
+                className={`dashboard-tab-button ${activeTab === "qa" ? "primary-button" : "ghost-button"}`}
+                onClick={() => setActiveTab("qa")}
+              >
+                <FileQuestion size={20} className="dashboard-tab-icon" />
+                <strong>Policy Q&A Emulator</strong>
+              </button>
+
+              <button
+                type="button"
+                className={`dashboard-tab-button ${activeTab === "audit" ? "primary-button" : "ghost-button"}`}
+                onClick={() => setActiveTab("audit")}
+              >
+                <ReceiptText size={20} className="dashboard-tab-icon" />
+                <strong>Autonomous Claim Audit</strong>
+              </button>
+            </div>
+
+            <div className="dashboard-tab-panel">
+              {activeTab === "qa" ? <PolicyQA /> : null}
+              {activeTab === "audit" ? <ClaimAudit /> : null}
+            </div>
           </div>
-
-          <div className="dashboard-tab-panel">
-            {activeTab === "qa" ? <PolicyQA /> : null}
-            {activeTab === "audit" ? <ClaimAudit /> : null}
-          </div>
-        </div>
-      </main>
+        </main>
+      ) : null}
     </div>
   );
 }
